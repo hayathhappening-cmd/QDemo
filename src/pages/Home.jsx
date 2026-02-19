@@ -1,22 +1,26 @@
 import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
+import OsmoSection from "../components/OsmoSection";
+import LogoWallCycle from "../components/LogoWallCycle";
 import Services from "../components/Services";
-import AISolutions from "../components/AISolutions";
-import IndustriesStack from "../components/IndustriesStack"; // ✅ Added
-import LogoWall from "../components/LogoWall";
+import Testimonials from "../components/Testimonials";
 import Footer from "../components/Footer";
-
 
 export default function Home() {
   return (
-    <main className="bg-[#050B14] text-white">
+    <div className="relative overflow-x-hidden bg-[#050B14]">
+      
       <Navbar />
-      <Hero />
+
+      <OsmoSection />
+
+      <LogoWallCycle />
+
       <Services />
-      <AISolutions />
-      <IndustriesStack />   {/* ✅ Now properly included */}
-      <LogoWall />
+
+      <Testimonials />
+
       <Footer />
-    </main>
+
+    </div>
   );
 }

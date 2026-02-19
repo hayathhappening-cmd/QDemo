@@ -1,45 +1,43 @@
+import {
+  FaLinkedinIn,
+  FaXTwitter,
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+} from "react-icons/fa6";
+
 export default function Footer() {
   return (
-    <footer className="relative bg-[#050E22] text-white pt-36 pb-24 overflow-hidden">
+    <footer className="h-screen bg-[#050E22] text-white overflow-hidden">
 
-      {/* ===== Ambient Glow Background ===== */}
+      {/* Background Glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-cyan-500/10 blur-[180px] rounded-full" />
       </div>
 
-      {/* ===== Animated Top Gradient Line ===== */}
-      <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-80" />
-
-      <div className="relative max-w-7xl mx-auto px-6">
+      <div className="relative h-full max-w-7xl mx-auto px-6 flex flex-col justify-end pt-28 pb-16">
 
         {/* ================= TOP GRID ================= */}
-        <div className="grid lg:grid-cols-5 gap-24">
+        <div className="grid lg:grid-cols-5 gap-20">
 
-          {/* Brand */}
-          <div className="space-y-10">
-            <h2 className="text-5xl font-semibold leading-tight tracking-tight">
-              Quality Is <br />
-              Core<span className="text-cyan-400">.</span>
+          {/* BRAND */}
+          <div className="space-y-6">
+            <h2 className="text-4xl font-semibold leading-tight">
+              Quality Is Core<span className="text-cyan-400">.</span>
             </h2>
 
-            <div>
-              <p className="text-sm text-gray-400 mb-6 tracking-wide">
-                Follow Us
-              </p>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              We are a next-gen Quality Engineering company delivering
+              AI-first testing, digital transformation, and scalable
+              innovation for enterprises worldwide.
+            </p>
 
-              <div className="flex flex-wrap gap-x-8 gap-y-4 text-sm text-cyan-400">
-                {["LinkedIn", "X", "Facebook", "Instagram", "YouTube"].map(
-                  (item, i) => (
-                    <span
-                      key={i}
-                      className="relative cursor-pointer group"
-                    >
-                      {item}
-                      <span className="absolute left-0 -bottom-1 w-0 h-[1px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
-                    </span>
-                  )
-                )}
-              </div>
+            <div className="flex gap-4 pt-4">
+              <SocialIcon><FaLinkedinIn /></SocialIcon>
+              <SocialIcon><FaXTwitter /></SocialIcon>
+              <SocialIcon><FaFacebookF /></SocialIcon>
+              <SocialIcon><FaInstagram /></SocialIcon>
+              <SocialIcon><FaYoutube /></SocialIcon>
             </div>
           </div>
 
@@ -76,77 +74,43 @@ export default function Footer() {
             ]}
           />
 
-          <div>
-            <FooterColumn
-              title="About Us"
-              items={["Who We Are", "Partners"]}
-            />
-
-            <div className="mt-12">
-              <h4 className="font-semibold mb-6 tracking-wide">
-                Work With Us
-              </h4>
-              <ul className="space-y-4 text-gray-400 text-sm">
-                <li className="relative group cursor-pointer">
-                  Careers
-                  <span className="absolute left-0 -bottom-1 w-0 h-[1px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
-                </li>
-              </ul>
-            </div>
-          </div>
+          <FooterColumn
+            title="About"
+            items={[
+              "Who We Are",
+              "Partners",
+              "Careers",
+            ]}
+          />
         </div>
 
         {/* ================= LOCATIONS ================= */}
-        <div className="mt-36 grid lg:grid-cols-3 gap-24 text-sm">
+        <div className="mt-20 grid lg:grid-cols-3 gap-20 text-sm">
 
-          {/* US */}
           <div>
-            <h4 className="text-white font-semibold mb-8 tracking-wide">
-              United States
-            </h4>
-
-            <div className="space-y-8 text-gray-400">
-              <div>
-                <p className="text-gray-300 font-medium mb-2">Texas:</p>
-                <p>
-                  9901 Valley Ranch Pkwy, Suite 2037, Irving, Texas 75063
-                </p>
-                <p className="mt-3">Phone: +1 469-816-4010</p>
-              </div>
-
-              <div>
-                <p className="text-gray-300 font-medium mb-2">
-                  Pennsylvania:
-                </p>
-                <p>
-                  250 Sugartown Road, Suite 215, Wayne PA - 19087
-                </p>
-              </div>
-            </div>
+            <h4 className="font-semibold mb-4">United States</h4>
+            <p className="text-gray-400">
+              Texas: 9901 Valley Ranch Pkwy, Suite 2037, Irving, Texas 75063
+            </p>
+            <p className="text-gray-400 mt-2">
+              Pennsylvania: 250 Sugartown Road, Suite 215, Wayne PA - 19087
+            </p>
           </div>
 
-          {/* India */}
           <div>
-            <h4 className="text-white font-semibold mb-8 tracking-wide">
-              India
-            </h4>
-
-            <div className="text-gray-400 space-y-4">
-              <p>
-                iLabs Centre, Block B, 2nd Floor, Software Unit Layout,
-                Madhapur, Hyderabad, Telangana – 500081
-              </p>
-              <p>Phone: +91 7351414126</p>
-            </div>
+            <h4 className="font-semibold mb-4">India</h4>
+            <p className="text-gray-400">
+              iLabs Centre, Block B, 2nd Floor, Software Unit Layout,
+              Madhapur, Hyderabad – 500081
+            </p>
+            <p className="text-gray-400 mt-2">
+              Phone: +91 7351414126
+            </p>
           </div>
 
-          {/* Certifications */}
           <div>
-            <h4 className="text-white font-semibold mb-8 tracking-wide">
-              Certified By
-            </h4>
-
-            <div className="flex flex-wrap gap-5">
+            <h4 className="font-semibold mb-4">Certified By</h4>
+            <div className="flex flex-wrap gap-3">
               {[
                 "ISO 13485:2016",
                 "ISO 9001:2015",
@@ -157,18 +121,7 @@ export default function Footer() {
               ].map((cert, index) => (
                 <span
                   key={index}
-                  className="
-                    px-6 py-2
-                    rounded-full
-                    border border-white/10
-                    text-xs
-                    text-gray-300
-                    backdrop-blur-sm
-                    hover:border-cyan-400
-                    hover:text-white
-                    hover:shadow-[0_0_20px_rgba(0,255,255,0.2)]
-                    transition-all duration-300
-                  "
+                  className="px-4 py-2 rounded-full border border-white/10 text-xs text-gray-300 hover:border-cyan-400 hover:text-white transition"
                 >
                   {cert}
                 </span>
@@ -177,34 +130,20 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* ================= DIVIDER ================= */}
-        <div className="mt-32 border-t border-white/10" />
+        {/* Divider */}
+        <div className="mt-16 border-t border-white/10 pt-6" />
 
-        {/* ================= BOTTOM BAR ================= */}
-        <div className="mt-10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-6">
-
+        {/* Bottom Bar */}
+        <div className="flex justify-between text-xs text-gray-500">
           <p>© 2025 Qualizeal. All Rights Reserved.</p>
-
-          <div className="flex gap-10">
-            <span className="relative cursor-pointer group">
+          <div className="flex gap-6">
+            <span className="hover:text-white cursor-pointer transition">
               Sitemap
-              <span className="absolute left-0 -bottom-1 w-0 h-[1px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
             </span>
-
-            <span className="relative cursor-pointer group">
+            <span className="hover:text-white cursor-pointer transition">
               Privacy Policy
-              <span className="absolute left-0 -bottom-1 w-0 h-[1px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
             </span>
           </div>
-        </div>
-
-        <div className="mt-10 text-xs text-gray-500 leading-relaxed max-w-6xl">
-          Disclaimer: The contents of this website, such as text,
-          graphics, images, case studies, and other material on the Site
-          (“Content”), are for informational purposes only. You may not
-          sell, modify, reproduce, copy, adapt, display, publicly
-          perform, distribute, or otherwise use the Content in any way
-          for any public or commercial purpose.
         </div>
 
       </div>
@@ -212,22 +151,32 @@ export default function Footer() {
   );
 }
 
+/* ================= Footer Column ================= */
 
 function FooterColumn({ title, items }) {
   return (
     <div>
-      <h4 className="font-semibold mb-8 tracking-wide">
-        {title}
-      </h4>
-
-      <ul className="space-y-5 text-gray-400 text-sm">
+      <h4 className="font-semibold mb-6">{title}</h4>
+      <ul className="space-y-3 text-gray-400 text-sm">
         {items.map((item, index) => (
-          <li key={index} className="relative group cursor-pointer">
+          <li
+            key={index}
+            className="hover:text-white cursor-pointer transition duration-200"
+          >
             {item}
-            <span className="absolute left-0 -bottom-1 w-0 h-[1px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/* ================= Social Icon ================= */
+
+function SocialIcon({ children }) {
+  return (
+    <div className="w-9 h-9 flex items-center justify-center rounded-full border border-white/10 text-gray-400 hover:text-white hover:border-cyan-400 transition cursor-pointer">
+      {children}
     </div>
   );
 }

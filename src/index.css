@@ -15,3 +15,194 @@ img {
   max-width: 100%;
   height: auto;
 }
+.crisp-section {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  color: white;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide-inner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  top: 40%;
+}
+
+.nav {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+
+.thumb {
+  width: 60px;
+  height: 60px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.thumb.active {
+  border-color: white;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.osmo-section {
+  background: #030b1a;
+  padding: 120px 0;
+}
+
+/* ROW */
+.centered-slider-row {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  overflow: hidden;
+}
+
+/* LIST */
+.centered-slider-list {
+  display: flex;
+  align-items: center;
+}
+
+/* SLIDE */
+.centered-slider-slide {
+  flex: none;
+  padding: 0.75em;
+  position: relative;
+  transition: opacity .25s cubic-bezier(.77, 0, .175, 1);
+}
+
+/* FADE SIDE SLIDES */
+.centered-slider-row:has(.centered-slider-slide.active)
+.centered-slider-slide:not(.active) {
+  opacity: 0.45;
+}
+
+/* INNER CARD */
+.centered-slider-slide__inner {
+  position: relative;
+  width: 21em;
+  padding: 1.25em;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+
+/* 🔥 ORANGE CORNER ANIMATION */
+.centered-slider-slide::after {
+  --size: 1em;
+  --width: 1px;
+  --gap: 0.125em;
+  --color: #FF4C24;
+
+  content: '';
+  position: absolute;
+  inset: calc(var(--gap) * -1);
+  z-index: 2;
+  opacity: 0;
+
+  padding: calc(var(--gap) + var(--width));
+  outline: var(--width) solid var(--color);
+  outline-offset: calc(var(--gap)/-1);
+
+  mask:
+    conic-gradient(at var(--size) var(--size), #0000 75%, #000 0)
+    0 0 / calc(100% - var(--size)) calc(100% - var(--size)),
+    linear-gradient(#000 0 0) content-box;
+
+  transition: all 0.4s cubic-bezier(0.65, 0.05, 0, 1);
+}
+
+.centered-slider-slide.active::after {
+  outline-offset: -1px;
+  opacity: 1;
+}
+
+/* DETAILS */
+.slide-demo__details {
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  margin-top: 1em;
+}
+
+.slide-demo__avatar {
+  border-radius: 100em;
+  width: 2.5em;
+  height: 2.5em;
+}
+
+.slide-demo__eyebrow {
+  font-size: .75em;
+  text-transform: uppercase;
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.cursor-inner {
+  width: 14px;
+  height: 14px;
+  background: #ff4c24;
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+.cursor-hover {
+  width: 60px !important;
+  height: 60px !important;
+  background: rgba(255, 76, 36, 0.2) !important;
+  backdrop-filter: blur(6px);
+  border: 1px solid #ff4c24;
+}
+
+.cursor-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}

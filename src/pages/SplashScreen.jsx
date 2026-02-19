@@ -3,32 +3,24 @@ import { useNavigate } from "react-router-dom";
 import { Canvas, useFrame, useThree, useLoader } from "@react-three/fiber";
 import { TextureLoader } from "three";
 import * as THREE from "three";
+import gsap from "gsap";
 
-/* ---------------- IMAGES ---------------- */
-const row1Images = [
-  "/images/row1-1.webp",
-  "/images/row1-2.webp",
-  "/images/row1-3.webp",
-  "/images/row1-4.webp",
-  "/images/row1-5.webp",
+import c1 from "../assets/carousel-1.webp";
+import c2 from "../assets/carousel-2.webp";
+import c3 from "../assets/carousel-3.webp";
+import c4 from "../assets/carousel-4.webp";
+import c5 from "../assets/carousel-5.webp";
+
+/* ---------- BASE IMAGES ---------- */
+const baseImages = [c1, c2, c3, c4, c5];
+
+const rowsData = [
+  [...baseImages],
+  [...baseImages],
+  [...baseImages],
 ];
 
-const row2Images = [
-  "/images/row2-1.webp",
-  "/images/row2-2.webp",
-  "/images/row2-3.webp",
-];
-
-const row3Images = [
-  "/images/row3-1.png",
-  "/images/row3-2.webp",
-  "/images/row3-3.png",
-  "/images/row3-4.png",
-  "/images/row3-5.png",
-];
-
-/* ---------------- ROW ---------------- */
-function Row({ y, phase, rotation, radius, images }) {
+function Row({ rotation, radius, images, yOffset, rowRef }) {
   const group = useRef();
   const textures = useLoader(TextureLoader, images);
 
@@ -38,134 +30,187 @@ function Row({ y, phase, rotation, radius, images }) {
   );
 
   useFrame(() => {
-    group.current.children.forEach((child, i) => {
-      const angle = baseAngles[i] + rotation.current + phase;
+    const target = rowRef?.current || group.current;
+    if (!target) return;
 
+    target.children.forEach((child, i) => {
+      const angle = baseAngles[i] + rotation.current;
       const x = Math.sin(angle) * radius;
       const z = Math.cos(angle) * radius - radius;
 
-      const depth = (Math.cos(angle) + 1) / 2;
-      const scale = THREE.MathUtils.lerp(0.8, 1.15, depth);
-      const opacity = THREE.MathUtils.lerp(0.45, 1, depth);
-
-      child.position.set(x, y, z);
-      child.scale.set(scale, scale, scale);
+      child.position.set(x, yOffset, z);
       child.rotation.y = -angle;
-      child.material.opacity = opacity;
     });
   });
 
   return (
-    <group ref={group}>
+    <group ref={rowRef || group}>
       {textures.map((tex, i) => (
         <mesh key={i}>
-          <planeGeometry args={[1.45, 0.9]} />
-          <meshBasicMaterial
-            map={tex}
-            transparent
-            depthWrite={false}
-            side={THREE.DoubleSide}
-          />
+          <planeGeometry args={[2.4, 1.5]} />
+          <meshBasicMaterial map={tex} />
         </mesh>
       ))}
     </group>
   );
 }
 
-/* ---------------- CAROUSEL ---------------- */
-function OsmoCarousel() {
-  const { camera, gl } = useThree();
+function OsmoCarousel({ startZoom, onFinish }) {
+  const { camera, viewport, gl } = useThree();
+
   const rotation = useRef(0);
   const velocity = useRef(0);
+  const zoomed = useRef(false);
+  const isDragging = useRef(false);
+  const lastX = useRef(0);
 
-  const RADIUS = 6.2;
-  const AUTO = 0.001;
-  const DRAG = 0.002;
-  const DAMP = 0.92;
+  const rowRefs = [useRef(), useRef(), useRef()];
 
+  const RADIUS = 6;
+  const AUTO = 0.002;
+  const FRICTION = 0.95;
+
+  /* ---------------- MOUSE DRAG ---------------- */
   useEffect(() => {
-    const dom = gl.domElement;
-    let lastX = 0;
-    let dragging = false;
+    const canvas = gl.domElement;
 
-    const onDown = (e) => {
-      dragging = true;
-      lastX = e.clientX;
+    const onPointerDown = (e) => {
+      isDragging.current = true;
+      lastX.current = e.clientX;
     };
 
-    const onMove = (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      velocity.current += dx * DRAG;
+    const onPointerMove = (e) => {
+      if (!isDragging.current) return;
+      const delta = e.clientX - lastX.current;
+      lastX.current = e.clientX;
+
+      velocity.current = delta * 0.0005;
     };
 
-    const onUp = () => (dragging = false);
+    const onPointerUp = () => {
+      isDragging.current = false;
+    };
 
-    dom.addEventListener("pointerdown", onDown);
-    dom.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
+    const onWheel = (e) => {
+      velocity.current += e.deltaY * 0.000002;
+    };
+
+    canvas.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    canvas.addEventListener("wheel", onWheel);
 
     return () => {
-      dom.removeEventListener("pointerdown", onDown);
-      dom.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      canvas.removeEventListener("wheel", onWheel);
     };
   }, [gl]);
 
+  /* ---------------- ROTATION LOOP ---------------- */
   useFrame(() => {
-    rotation.current += AUTO;
-    rotation.current += velocity.current;
-    velocity.current *= DAMP;
-    camera.lookAt(0, 0, -RADIUS);
+    if (!zoomed.current) {
+      rotation.current += AUTO;
+      rotation.current += velocity.current;
+
+      velocity.current *= FRICTION;
+
+      camera.lookAt(0, 0, -RADIUS);
+    }
   });
 
-  const GAP = 1.35;
+  /* ---------------- ZOOM SEQUENCE ---------------- */
+  useEffect(() => {
+    if (!startZoom || zoomed.current) return;
+    zoomed.current = true;
+
+    gsap.to(rotation, {
+      current: 0,
+      duration: 1,
+      ease: "power3.inOut",
+    });
+
+    gsap.to(camera.position, {
+      z: 2,
+      duration: 2,
+      ease: "power3.inOut",
+      onComplete: () => {
+        const firstRow = rowRefs[1].current;
+        const first = firstRow.children[0];
+
+        rowRefs.forEach((ref) => {
+          ref.current.children.forEach((child, i) => {
+            if (!(ref === rowRefs[1] && i === 0)) {
+              child.visible = false;
+            }
+          });
+        });
+
+        first.position.set(0, 0, 0);
+        first.rotation.set(0, 0, 0);
+
+        gsap.to(first.scale, {
+          x: viewport.width,
+          y: viewport.height,
+          duration: 1.2,
+          ease: "power3.inOut",
+          onComplete: () => {
+            onFinish();
+          },
+        });
+      },
+    });
+  }, [startZoom, camera, viewport, onFinish]);
 
   return (
     <>
-      <Row y={GAP} phase={0} rotation={rotation} radius={RADIUS} images={row1Images} />
-      <Row y={0} phase={0} rotation={rotation} radius={RADIUS} images={row2Images} />
-      <Row y={-GAP} phase={0} rotation={rotation} radius={RADIUS} images={row3Images} />
+      <Row
+        rotation={rotation}
+        radius={RADIUS}
+        images={rowsData[0]}
+        yOffset={2}
+        rowRef={rowRefs[0]}
+      />
+      <Row
+        rotation={rotation}
+        radius={RADIUS}
+        images={rowsData[1]}
+        yOffset={0}
+        rowRef={rowRefs[1]}
+      />
+      <Row
+        rotation={rotation}
+        radius={RADIUS}
+        images={rowsData[2]}
+        yOffset={-2}
+        rowRef={rowRefs[2]}
+      />
     </>
   );
 }
 
-/* ---------------- SPLASH SCREEN ---------------- */
 export default function SplashScreen() {
   const navigate = useNavigate();
-  const [fade, setFade] = useState(false);
+  const [startZoom, setStartZoom] = useState(false);
 
   useEffect(() => {
-    const totalTime = 7000; // 7 seconds
+    const timer = setTimeout(() => {
+      setStartZoom(true);
+    }, 6000);
 
-    const fadeTimer = setTimeout(() => {
-      setFade(true); // start fade
-    }, totalTime - 800);
-
-    const navTimer = setTimeout(() => {
-      navigate("/home");
-    }, totalTime);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(navTimer);
-    };
-  }, [navigate]);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
-    <div
-      style={{
-        height: "100vh",
-        background: "#000",
-        transition: "opacity 0.8s ease",
-        opacity: fade ? 0 : 1,
-      }}
-    >
-      <Canvas camera={{ position: [0, 0.45, 7.2], fov: 45 }}>
-        <ambientLight intensity={1.1} />
+    <div style={{ height: "100vh", background: "#000" }}>
+      <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
+        <ambientLight intensity={1} />
         <Suspense fallback={null}>
-          <OsmoCarousel />
+          <OsmoCarousel
+            startZoom={startZoom}
+            onFinish={() => navigate("/home")}
+          />
         </Suspense>
       </Canvas>
     </div>

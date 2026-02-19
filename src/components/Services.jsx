@@ -6,28 +6,37 @@ gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
-    title: "QUALITY ENGINEERING",
+    title: "QMENTISAI",
     desc:
-      "AI-powered quality engineering with intelligent automation, predictive insights, and continuous assurance.",
-    glow: "#00AEEF",
+      "An AI-first testing intelligence platform that unifies QE, GenAI validation, automation, and predictive insights to accelerate enterprise quality transformation.",
+    glow: "rgba(0,174,239,0.25)",
+    link: "https://qualizeal.com/qmentisai/",
+    logo: "/Services/QMentis-Logo-Dark.webp",
   },
   {
-    title: "EMERGING TECH TESTING",
+    title: "QUALICENTRAL",
     desc:
-      "Quality assurance for AI, Blockchain, IoT, and next-gen platforms at enterprise scale.",
-    glow: "#A855F7",
+      "A centralized quality engineering command center providing real-time visibility, governance, analytics, and enterprise-wide test orchestration.",
+    glow: "rgba(168,85,247,0.25)",
+    link: "https://qualizeal.com/qualicentral/",
+    logo: "/Services/QualiCentral-Logo (1).webp",
   },
   {
-    title: "ADVISORY & TRANSFORMATION",
+    title: "NEXAAI",
     desc:
-      "Strategic advisory to help enterprises modernize, transform, and scale with confidence.",
-    glow: "#10B981",
+      "Enterprise AI development services delivering scalable GenAI, LLM-powered solutions, AI integration, and intelligent automation across business ecosystems.",
+    glow: "rgba(16,185,129,0.25)",
+    link: "https://qualizeal.com/nexaai-enterprise-ai-development-services/",
+    logo: "/Services/Nexa-White-logo (2).webp",
+    isWhiteLogo: true,
   },
   {
-    title: "DIGITAL ENGINEERING",
+    title: "VALIDATEAI",
     desc:
-      "Design and engineering of cloud-native, scalable, and high-performance digital systems.",
-    glow: "#3B82F6",
+      "Comprehensive QE for GenAI applications ensuring model reliability, bias detection, prompt validation, performance testing, and responsible AI governance.",
+    glow: "rgba(59,130,246,0.25)",
+    link: "https://qualizeal.com/services/qe-for-genai-applications/",
+    logo: "/Services/Validateai.webp",
   },
 ];
 
@@ -40,22 +49,28 @@ export default function Services() {
     const track = trackRef.current;
 
     const ctx = gsap.context(() => {
-      const totalWidth = track.scrollWidth;
-      const viewportWidth = window.innerWidth;
+      const cards = gsap.utils.toArray(track.children);
 
-      const scrollLength = totalWidth - viewportWidth;
+      const getDistance = () => {
+        const lastCard = cards[cards.length - 1];
 
-      // 🔥 Compress scroll distance (60% of full width)
-      const compressedScroll = scrollLength * 0.6;
+        const lastCardRight =
+          lastCard.offsetLeft + lastCard.offsetWidth;
+
+        const viewportWidth = window.innerWidth;
+
+        // 🔥 Real exact horizontal travel
+        return lastCardRight - viewportWidth;
+      };
 
       gsap.to(track, {
-        x: -scrollLength,
+        x: () => -getDistance(),
         ease: "none",
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: `+=${compressedScroll}`,
-          scrub: 2,
+          end: () => "+=" + getDistance(),
+          scrub: 1,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -63,54 +78,81 @@ export default function Services() {
       });
     }, section);
 
+    ScrollTrigger.refresh();
+
     return () => ctx.revert();
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-screen bg-[#020617] text-white overflow-hidden"
+      className="relative h-screen bg-white overflow-hidden z-30"
     >
       <div
         ref={trackRef}
-        className="flex items-center gap-16 h-full px-[8vw]"
-        style={{ willChange: "transform" }}
+        className="flex items-center h-full gap-16 px-[8vw] will-change-transform"
       >
         {services.map((service, index) => (
           <div
             key={index}
             className="
-              flex-shrink-0
               w-[600px]
               h-[420px]
-              p-12
+              flex-shrink-0
+              bg-white
               rounded-3xl
-              bg-gradient-to-br from-[#0B1224] to-[#020617]
-              border border-white/10
-              backdrop-blur-xl
-              flex flex-col justify-between
+              border
+              border-gray-200
+              shadow-xl
+              p-12
+              flex
+              flex-col
+              justify-between
+              transition-all
+              duration-500
+              hover:-translate-y-4
+              hover:shadow-2xl
             "
             style={{
-              boxShadow: `0 80px 140px -50px ${service.glow}`,
+              boxShadow: `0 60px 120px -40px ${service.glow}`,
             }}
           >
             <div>
-              <div className="text-sm tracking-widest text-white/60 mb-4">
+              <div className="text-sm tracking-widest text-gray-400 mb-6">
                 0{index + 1} / 0{services.length}
               </div>
 
-              <h3 className="text-2xl font-semibold mb-4">
+              <div className="mb-8 h-14 flex items-center">
+                <div
+                  className={`px-5 py-3 rounded-xl ${
+                    service.isWhiteLogo ? "bg-gray-900" : ""
+                  }`}
+                >
+                  <img
+                    src={service.logo}
+                    alt={service.title}
+                    className="h-12 object-contain"
+                  />
+                </div>
+              </div>
+
+              <h3 className="text-2xl font-semibold mb-4 text-gray-900">
                 {service.title}
               </h3>
 
-              <p className="text-white/70 text-sm leading-relaxed">
+              <p className="text-gray-600 text-sm leading-relaxed">
                 {service.desc}
               </p>
             </div>
 
-            <button className="mt-6 inline-flex items-center gap-2 font-semibold text-cyan-400 text-sm">
-              View Case Study →
-            </button>
+            <a
+              href={service.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 font-semibold text-sm"
+            >
+              Explore More →
+            </a>
           </div>
         ))}
       </div>

@@ -1,0 +1,70 @@
+.logo-wall {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  /* Pull section upward to overlap hero */
+  margin-top: -100vh;
+
+  /* Push content back down to keep layout correct */
+    padding: 100px 0;
+
+  background: #0f0f0f;
+}
+
+.logo-wall__collection {
+  width: 90%;
+  max-width: 1200px;
+}
+
+.logo-wall__list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.logo-wall__item {
+  width: 25%;
+  padding: 20px;
+}
+
+.logo-wall__logo {
+  position: relative;
+  width: 100%;
+  padding-top: 66%;
+  overflow: hidden;
+}
+
+.logo-wall__logo-target {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-wall__logo-img {
+  width: 70%;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: 0.4s ease;
+}
+
+.logo-wall__logo-img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+@media (max-width: 991px) {
+  .logo-wall__item {
+    width: 33.333%;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-wall__item {
+    width: 50%;
+  }
+}
